@@ -1,0 +1,82 @@
+{
+  "listings": [
+    {
+      "id": "L001",
+      "title": "Bebek Sahilinde Ultra Lüks Penthouse",
+      "type": "sale",
+      "category": "residential",
+      "propertyType": "Daire",
+      "price": 45000000,
+      "currency": "TRY",
+      "location": { "city": "İstanbul", "district": "Beşiktaş", "neighborhood": "Bebek", "address": "Bebek Cad. No:12" },
+      "features": { "roomCount": "4+1", "grossArea": 320, "netArea": 280, "buildingAge": "0", "floor": "12", "totalFloors": "12", "heating": "Doğalgaz", "bathrooms": 3, "balcony": true, "furnished": true, "parking": true, "inSite": true, "suitableForCredit": true },
+      "images": ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750", "https://images.unsplash.com/photo-1600585154340-be6161a56a0c"],
+      "agentId": "A001",
+      "status": "active",
+      "isFeatured": true
+    },
+    {
+      "id": "L002",
+      "title": "Kemerburgaz Orman Manzaralı Villa",
+      "type": "sale",
+      "category": "residential",
+      "propertyType": "Villa",
+      "price": 32000000,
+      "currency": "TRY",
+      "location": { "city": "İstanbul", "district": "Eyüpsultan", "neighborhood": "Kemerburgaz", "address": "Göktürk Cad." },
+      "features": { "roomCount": "6+2", "grossArea": 550, "netArea": 480, "buildingAge": "2", "floor": "Müstakil", "totalFloors": "3", "heating": "Yerden Isıtma", "bathrooms": 5, "balcony": true, "furnished": false, "parking": true, "inSite": true, "suitableForCredit": true },
+      "images": ["https://images.unsplash.com/photo-1613490493576-7fde63acd811", "https://images.unsplash.com/photo-1613977257363-707ba9348227"],
+      "agentId": "A002",
+      "status": "active",
+      "isFeatured": true
+    },
+    {
+      "id": "L003",
+      "title": "Maslak Business Center Ofis Katı",
+      "type": "rent",
+      "category": "commercial",
+      "propertyType": "Ofis",
+      "price": 120000,
+      "currency": "TRY",
+      "location": { "city": "İstanbul", "district": "Sarıyer", "neighborhood": "Maslak", "address": "Maslak İş Kuleleri" },
+      "features": { "roomCount": "10+2", "grossArea": 450, "netArea": 400, "buildingAge": "5", "floor": "22", "totalFloors": "45", "heating": "Merkezi", "bathrooms": 4, "balcony": false, "furnished": true, "parking": true, "inSite": true, "suitableForCredit": true },
+      "images": ["https://images.unsplash.com/photo-1497366216548-37526070297c"],
+      "agentId": "A003",
+      "status": "active",
+      "isFeatured": true
+    }
+  ],
+  "agents": [
+    {
+      "id": "A001",
+      "name": "Can Polat",
+      "title": "Lüks Konut Uzmanı",
+      "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a",
+      "phone": "+90 555 111 00 01",
+      "whatsapp": "905551110001",
+      "email": "can@novaprestij.com",
+      "about": "15 yıllık lüks konut tecrübesiyle İstanbul'un en prestijli bölgelerinde hizmet veriyor.",
+      "specialties": ["Lüks Konut", "Boğaz Hattı"],
+      "languages": ["Türkçe", "İngilizce"],
+      "rating": 4.9
+    },
+    {
+      "id": "A002",
+      "name": "Selin Tan",
+      "title": "Yatırım Danışmanı",
+      "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2",
+      "phone": "+90 555 111 00 02",
+      "whatsapp": "905551110002",
+      "email": "selin@novaprestij.com",
+      "about": "Gayrimenkul yatırım analizi ve portföy yönetimi konusunda uzman.",
+      "specialties": ["Yatırım Analizi", "Ticari Gayrimenkul"],
+      "languages": ["Türkçe", "Almanca"],
+      "rating": 4.8
+    }
+  ],
+  "regions": [
+    { "id": "R001", "name": "Sarıyer", "count": 124, "avgPrice": "85.000 TL/m²", "desc": "İstanbul'un en yeşil ve huzurlu, lüks villaların merkezi." },
+    { "id": "R002", "name": "Beşiktaş", "count": 86, "avgPrice": "110.000 TL/m²", "desc": "Boğaz hattı ve merkezi konumuyla yatırımın kalbi." },
+    { "id": "R003", "name": "Kadıköy", "count": 156, "avgPrice": "65.000 TL/m²", "desc": "Anadolu yakasının modern yüzü ve nezih yaşam alanları." }
+  ]
+}

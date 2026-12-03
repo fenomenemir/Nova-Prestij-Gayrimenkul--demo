@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "Listing": {
+      "title": "Real Estate Listing",
+      "description": "Details of a property for sale or rent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["sale", "rent"] },
+        "category": { "type": "string", "enum": ["residential", "commercial", "land", "project"] },
+        "propertyType": { "type": "string" },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["TRY", "USD", "EUR"] },
+        "location": {
+          "type": "object",
+          "properties": {
+            "city": { "type": "string" },
+            "district": { "type": "string" },
+            "neighborhood": { "type": "string" },
+            "address": { "type": "string" },
+            "coordinates": {
+              "type": "object",
+              "properties": {
+                "lat": { "type": "number" },
+                "lng": { "type": "number" }
+              }
+            }
+          }
+        },
+        "features": {
+          "type": "object",
+          "properties": {
+            "grossArea": { "type": "number" },
+            "netArea": { "type": "number" },
+            "roomCount": { "type": "string" },
+            "buildingAge": { "type": "string" },
+            "floor": { "type": "string" },
+            "totalFloors": { "type": "string" },
+            "heating": { "type": "string" },
+            "bathrooms": { "type": "number" },
+            "balcony": { "type": "boolean" },
+            "furnished": { "type": "boolean" },
+            "parking": { "type": "boolean" },
+            "inSite": { "type": "boolean" },
+            "suitableForCredit": { "type": "boolean" }
+          }
+        },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "agentId": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "passive", "sold", "rented"] },
+        "isFeatured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "type", "category", "price", "location", "status"]
+    },
+    "Agent": {
+      "title": "Real Estate Agent",
+      "description": "Information about a real estate consultant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "photo": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "about": { "type": "string" },
+        "specialties": { "type": "array", "items": { "type": "string" } },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "rating": { "type": "number" }
+      },
+      "required": ["name", "title", "email"]
+    },
+    "Lead": {
+      "title": "Customer Lead",
+      "description": "Potential customer information from various forms.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "type": { "type": "string", "enum": ["contact", "valuation", "viewing", "submission"] },
+        "listingId": { "type": "string" },
+        "agentId": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "contacted", "processing", "closed", "lost"] },
+        "data": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "status", "createdAt"]
+    },
+    "Appointment": {
+      "title": "Viewing Appointment",
+      "description": "Scheduled property viewings or meetings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "listingId": { "type": "string" },
+        "agentId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "time": { "type": "string" },
+        "type": { "type": "string", "enum": ["in_person", "phone", "video"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "agentId", "customerName", "date", "time", "status"]
+    },
+    "Settings": {
+      "title": "Site Settings",
+      "description": "Global configuration for the website.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "slogan": { "type": "string" },
+        "logo": { "type": "string" },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "email": { "type": "string" },
+            "phone": { "type": "string" },
+            "whatsapp": { "type": "string" },
+            "address": { "type": "string" },
+            "social": { "type": "object" }
+          }
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "primaryColor": { "type": "string" },
+            "secondaryColor": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/listings/{listingId}": { "schema": "Listing", "description": "Property listings" },
+    "/agents/{agentId}": { "schema": "Agent", "description": "Consultants" },
+    "/leads/{leadId}": { "schema": "Lead", "description": "Customer requests and CRM data" },
+    "/appointments/{appointmentId}": { "schema": "Appointment", "description": "Scheduled meetings" },
+    "/settings/global": { "schema": "Settings", "description": "Global configuration" }
+  }
+}

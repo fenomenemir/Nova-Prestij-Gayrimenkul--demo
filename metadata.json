@@ -1,0 +1,6 @@
+{
+  "name": "Demo Emlak & Gayrimenkul",
+  "description": "Lüks ve premium emlak deneyimi. Satılık, kiralık ilanlar, danışman yönetimi ve akıllı portföy asistanı ile uçtan uca gayrimenkul çözümleri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
